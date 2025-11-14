@@ -1,67 +1,84 @@
 import NextAuth, { AuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
-// import { PrismaAdapter } from "@auth/prisma-adapter"; // ❌ disable for now
-// import { prisma } from "@/lib/db";
+import { prisma } from "@/lib/db";
+import bcrypt from "bcrypt";
 
 export const authOptions: AuthOptions = {
-  // adapter: PrismaAdapter(prisma), // ❌ temporarily disable adapter
-
   session: {
-    strategy: "jwt", // ✅ use stateless sessions until DB is stable
+    strategy: "jwt",
   },
 
   providers: [
-    // ✅ Manual admin login
+    // ---- Manual Login (Admin + Normal Users) ----
     CredentialsProvider({
       name: "Credentials",
       credentials: {
-        email: { label: "Email or Username", type: "text" },
+        email: { label: "Email", type: "text" },
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        // ✅ Allow admin to log in
+        if (!credentials?.email || !credentials?.password) return null;
+
+        // ---- Admin backdoor ----
         if (
-          credentials?.email?.toLowerCase() === "admin" &&
-          credentials?.password === "admin123"
+          credentials.email.toLowerCase() === "admin" &&
+          credentials.password === "admin123"
         ) {
           return {
-            id: "1",
+            id: "admin-1",
             name: "Admin",
             email: "admin@iamagent.com",
             role: "ADMIN",
           };
         }
 
-        // ❌ Reject others for now
-        return null;
+        // ---- Normal user login ----
+        const user = await prisma.user.findUnique({
+          where: { email: credentials.email },
+        });
+
+        if (!user || !user.passwordHash) return null;
+
+        const valid = await bcrypt.compare(
+          credentials.password,
+          user.passwordHash
+        );
+        if (!valid) return null;
+
+        return {
+          id: user.id,
+          name: user.name || "User",
+          email: user.email,
+          role: user.role,
+        };
       },
     }),
 
-    // ✅ Google login (works once credentials are added in .env)
+    // ---- Google Login ----
     GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID ?? "",
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
   ],
 
   pages: {
-    signIn: "/signin", // your custom login page
+    signIn: "/signin",
+    error: "/signin",
   },
 
   callbacks: {
-    async session({ session, token }) {
-      if (token) {
-        (session.user as any).id = token.sub;
-        (session.user as any).role = (token as any).role ?? "USER";
-      }
-      return session;
-    },
     async jwt({ token, user }) {
       if (user) {
-        (token as any).role = (user as any).role ?? "USER";
+        token.role = user.role;
       }
       return token;
+    },
+    async session({ session, token }) {
+      if (token) {
+        session.user.role = token.role;
+      }
+      return session;
     },
   },
 

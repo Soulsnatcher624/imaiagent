@@ -8,13 +8,15 @@ generator client {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  name      String?
-  email     String?  @unique
-  image     String?
-  role      Role     @default(USER)
-  orders    Order[]
-  createdAt DateTime @default(now())
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  image         String?
+  role          Role      @default(USER)
+  passwordHash  String
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  orders        Order[]
 }
 
 enum Role {
@@ -29,7 +31,7 @@ model AgentType {
   price       Float
   active      Boolean  @default(true)
   createdAt   DateTime @default(now())
-  orders      Order[]  @relation("AgentTypeOrders") // linked relation name
+  orders      Order[]  @relation("AgentTypeOrders")
 }
 
 model Order {
@@ -39,8 +41,16 @@ model Order {
   agentType   AgentType? @relation("AgentTypeOrders", fields: [agentTypeId], references: [id])
   agentTypeId String?
   amount      Float
-  status      String     @default("PENDING") // PENDING | PAID | ACTIVE | COMPLETED | FAILED
-  paymentId   String? // Razorpay payment id
-  orderId     String? // Razorpay order id
+  status      String     @default("PENDING")
+  paymentId   String?
+  orderId     String?
   createdAt   DateTime   @default(now())
+}
+
+model OtpToken {
+  id        String   @id @default(cuid())
+  email     String
+  token     String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
 }
