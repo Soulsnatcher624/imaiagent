@@ -1,5 +1,6 @@
 // app/verify/page.tsx
 "use client";
+
 import { useSearchParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
