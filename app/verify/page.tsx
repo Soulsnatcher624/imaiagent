@@ -1,5 +1,5 @@
-// app/verify/page.tsx
 "use client";
+export const dynamic = "force-dynamic";
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -34,9 +34,23 @@ export default function VerifyPage() {
       <div className="max-w-md w-full bg-white p-8 rounded-2xl shadow-lg">
         <h2 className="text-2xl font-bold mb-4">Verify your email</h2>
         <form onSubmit={submit}>
-          <input value={email} onChange={(e)=>setEmail(e.target.value)} placeholder="Email" className="w-full p-3 border rounded mb-3" type="email" required />
-          <input value={token} onChange={(e)=>setToken(e.target.value)} placeholder="OTP code" className="w-full p-3 border rounded mb-4" />
-          <button className="w-full bg-indigo-600 text-white py-3 rounded">Verify</button>
+          <input
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email"
+            className="w-full p-3 border rounded mb-3"
+            type="email"
+            required
+          />
+          <input
+            value={token}
+            onChange={(e) => setToken(e.target.value)}
+            placeholder="OTP code"
+            className="w-full p-3 border rounded mb-4"
+          />
+          <button className="w-full bg-indigo-600 text-white py-3 rounded">
+            Verify
+          </button>
         </form>
       </div>
     </main>
