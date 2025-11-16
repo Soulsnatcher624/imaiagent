@@ -1,9 +1,6 @@
 import "./globals.css";
-
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import WhatsAppFAB from "@/components/layout/WhatsAppFAB";
 import { Providers } from "./providers";
+import AppShell from "@/components/layout/AppShell";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,18 +8,16 @@ export const metadata: Metadata = {
   description: "AI agents for blog, social media, and workflow automation.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className="bg-white text-gray-900 transition-colors duration-300"
-        suppressHydrationWarning
-      >
+      <body className="bg-white text-gray-900 transition-colors duration-300">
         <Providers>
-          <Navbar />
-          {children}
-          <Footer />
-          <WhatsAppFAB />
+          <AppShell>{children}</AppShell>
         </Providers>
       </body>
     </html>
