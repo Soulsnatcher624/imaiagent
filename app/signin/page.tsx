@@ -16,21 +16,48 @@ export default function SignInPage() {
     e.preventDefault();
     setLoading(true);
 
-    const res = await signIn("credentials", {
-      redirect: false,
-      email,
-      password,
-    });
+    try {
+      // Check internet
+      if (!navigator.onLine) {
+        toast.error("No internet connection!");
+        setLoading(false);
+        return;
+      }
 
-    setLoading(false);
+      const res = await signIn("credentials", {
+        redirect: false,
+        email,
+        password,
+      });
 
-    if (!res || res.error || !res.ok) {
-      toast.error("Incorrect email or password");
-      return;
+      setLoading(false);
+
+      // If no response from server
+      if (!res) {
+        toast.error("Authentication failed — no response from server.");
+        return;
+      }
+
+      // If NextAuth returned error
+      if (res.error) {
+        if (res.error.toLowerCase().includes("credentials")) {
+          toast.error("Incorrect email or password.");
+        } else {
+          toast.error(res.error);
+        }
+        return;
+      }
+
+      toast.success("Logged in!");
+      setTimeout(() => {
+        window.location.href = "/admin";
+      }, 700);
+
+    } catch (err) {
+      console.error("SIGNIN ERROR:", err);
+      toast.error("Unexpected error. Try again.");
+      setLoading(false);
     }
-
-    toast.success("Signed in");
-    window.location.href = "/dashboard";
   }
 
   return (

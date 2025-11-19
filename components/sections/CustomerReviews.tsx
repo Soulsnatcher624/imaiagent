@@ -7,6 +7,7 @@ export default function CustomerReviews() {
     <section className="w-full bg-gray-50 dark:bg-gray-900 py-20 px-6">
       <div className="max-w-6xl mx-auto">
 
+        {/* Heading can stay animated */}
         <motion.h2
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -19,7 +20,7 @@ export default function CustomerReviews() {
 
         <div className="grid md:grid-cols-3 gap-8">
 
-          {[
+          {[ 
             {
               name: "Ananya Sharma",
               quote: "Their AI agents run my content pipeline seamlessly. I’ve gained 3× engagement!",
@@ -39,11 +40,9 @@ export default function CustomerReviews() {
               img: "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c",
             },
           ].map((r, idx) => (
-            <motion.div
+            <div
               key={idx}
-              whileHover={{ y: -6 }}
-              transition={{ type: "spring", stiffness: 250, damping: 20 }}
-              className="rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl border border-gray-100 dark:border-gray-700 p-8"
+              className="rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl border border-gray-100 dark:border-gray-700 p-8 transition-shadow"
             >
               {/* Stars */}
               <div className="flex gap-1 text-yellow-400 mb-4">
@@ -70,8 +69,9 @@ export default function CustomerReviews() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
+
         </div>
       </div>
     </section>

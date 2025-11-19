@@ -15,7 +15,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname === "/signin" ||
     pathname === "/signup" ||
     pathname === "/forgot-password" ||
-    pathname === "/reset-password" ||
+    pathname === "/dashboard" ||
+    pathname === "/admin" ||
+    pathname === "/contact" ||
     pathname.startsWith("/reset-password") ||
     pathname === "/verify";
 

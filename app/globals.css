@@ -82,3 +82,30 @@ button, .btn, .link-button {
 .text-primary {
   color: var(--color-primary);
 }
+
+/* === marquee styles === */
+.marquee {
+  animation: marquee-left 30s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-scroll-x {
+  animation: scroll-x 16s linear infinite;
+}

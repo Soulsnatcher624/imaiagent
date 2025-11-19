@@ -4,29 +4,31 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import ClientOnly from "@/components/utils/ClientOnly";
 
-// lazy sections
+// Normal sections (static)
+import CompanyReviews from "@/components/sections/CompanyReviews";
+import AgentsFeatureGrid from "@/components/sections/AgentsFeatureGrid";
+import WhatWeOffer from "@/components/sections/WhatWeOffer"; // keep THIS one
+
+// Lazy sections (heavy ones)
 const FastSection = dynamic(() => import("@/components/sections/FastReliable"), { ssr: false });
 const WhyChoose = dynamic(() => import("@/components/sections/WhyChoose"), { ssr: false });
-const WhatWeOffer = dynamic(() => import("@/components/sections/WhatWeOffer"), { ssr: false });
 const CustomerReviews = dynamic(() => import("@/components/sections/CustomerReviews"), { ssr: false });
 const ProcessSteps = dynamic(() => import("@/components/sections/ProcessSteps"), { ssr: false });
 
-// starfield
+// Starfield (disable on mobile inside component)
 const ParticlesStarfield = dynamic(() => import("@/components/visual/ParticlesStarfield"), {
   ssr: false,
 });
-
-const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
 export default function HomePage() {
   return (
     <ClientOnly>
       <main className="flex flex-col items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900 text-center transition-colors duration-500">
 
-        {/* ===== HERO SECTION (your original untouched) ===== */}
+        {/* ===== HERO SECTION ===== */}
         <section className="relative w-full overflow-hidden">
           <div className="absolute inset-0 -z-10">
-            {!isMobile && <ParticlesStarfield />}
+            <ParticlesStarfield />
           </div>
 
           <div className="px-6 py-24">
@@ -46,8 +48,8 @@ export default function HomePage() {
               transition={{ delay: 0.1, duration: 0.6 }}
               className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8"
             >
-              Launch AI-powered automation for blogs, Instagram, Telegram, and more.
-              Choose an agent, connect your account, and let automation do the rest.
+              Automate tasks, streamline workflows, and scale operations using our AI-driven agents
+              tailored to your business. Transform how you work with intelligent automation.
             </motion.p>
 
             <motion.div
@@ -60,23 +62,25 @@ export default function HomePage() {
                 href="/pricing"
                 className="px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg shadow-md hover:bg-indigo-700 active:scale-95"
               >
-                🚀 Start Building AI Agents
+                🚀 Get Started
               </a>
 
               <a
-                href="/contact"
+                href="/request-custom-agent"
                 className="px-6 py-3 border border-gray-300 text-gray-800 font-semibold rounded-lg hover:bg-gray-100 active:scale-95"
               >
-                Contact Us
+                Request Custom Agent
               </a>
             </motion.div>
           </div>
         </section>
 
-        {/* ===== LAZY LOADED SECTIONS ===== */}
+        {/* ===== HOMEPAGE SECTIONS IN ORDER ===== */}
         <FastSection />
         <WhyChoose />
         <WhatWeOffer />
+        <CompanyReviews />
+        <AgentsFeatureGrid />
         <CustomerReviews />
         <ProcessSteps />
 

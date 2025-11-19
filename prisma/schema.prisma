@@ -35,16 +35,38 @@ model AgentType {
 }
 
 model Order {
-  id          String     @id @default(cuid())
-  user        User?      @relation(fields: [userId], references: [id])
-  userId      String?
-  agentType   AgentType? @relation("AgentTypeOrders", fields: [agentTypeId], references: [id])
-  agentTypeId String?
-  amount      Float
-  status      String     @default("PENDING")
-  paymentId   String?
-  orderId     String?
-  createdAt   DateTime   @default(now())
+  id            String     @id @default(cuid())
+
+  // optional: user may or may not be logged in
+  user          User?      @relation(fields: [userId], references: [id])
+  userId        String?
+
+  // optional: which agent they selected (e.g., "blog-automation-agent")
+  agentSlug     String?
+
+  // optional: link to your AgentType model (if you want)
+  agentType     AgentType? @relation("AgentTypeOrders", fields: [agentTypeId], references: [id])
+  agentTypeId   String?
+
+  // required: which pricing plan (starter, growth, agency)
+  planId        String
+
+  // required: monthly / annual
+  billingCycle  String
+
+  // final charge amount (in cents / paise)
+  amount        Int
+
+  // Razorpay order id (required)
+  orderId       String     @unique
+
+  // Razorpay payment id (added on webhook)
+  paymentId     String?
+
+  // UNPAID or PAID
+  status        String     @default("UNPAID")
+
+  createdAt     DateTime   @default(now())
 }
 
 model OtpToken {

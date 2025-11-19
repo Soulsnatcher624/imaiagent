@@ -5,35 +5,41 @@ import { prisma } from "@/lib/db";
 import bcrypt from "bcrypt";
 
 export const authOptions: AuthOptions = {
-  session: {
-    strategy: "jwt",
-  },
+  session: { strategy: "jwt" },
 
   providers: [
-    // ---- Manual Login (Admin + Normal Users) ----
     CredentialsProvider({
       name: "Credentials",
       credentials: {
         email: { label: "Email", type: "text" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null;
 
-        // ---- Admin backdoor ----
+      async authorize(credentials) {
+        if (!credentials?.email || !credentials?.password) {
+          return null;
+        }
+
+        // --------------------------------------------------
+        // 🟣 ADMIN OVERRIDE LOGIN — ENV-BASED
+        // --------------------------------------------------
         if (
-          credentials.email.toLowerCase() === "admin" &&
-          credentials.password === "admin123"
+          process.env.ADMIN_OVERRIDE_EMAIL &&
+          process.env.ADMIN_OVERRIDE_PASSWORD &&
+          credentials.email === process.env.ADMIN_OVERRIDE_EMAIL &&
+          credentials.password === process.env.ADMIN_OVERRIDE_PASSWORD
         ) {
           return {
-            id: "admin-1",
+            id: "admin-env",
             name: "Admin",
-            email: "admin@iamagent.com",
+            email: credentials.email,
             role: "ADMIN",
           };
         }
 
-        // ---- Normal user login ----
+        // --------------------------------------------------
+        // 🟦 NORMAL DB LOGIN
+        // --------------------------------------------------
         const user = await prisma.user.findUnique({
           where: { email: credentials.email },
         });
@@ -44,6 +50,7 @@ export const authOptions: AuthOptions = {
           credentials.password,
           user.passwordHash
         );
+
         if (!valid) return null;
 
         return {
@@ -55,29 +62,21 @@ export const authOptions: AuthOptions = {
       },
     }),
 
-    // ---- Google Login ----
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
   ],
 
-  pages: {
-    signIn: "/signin",
-    error: "/signin",
-  },
+  pages: { signIn: "/signin", error: "/signin" },
 
   callbacks: {
     async jwt({ token, user }) {
-      if (user) {
-        token.role = user.role;
-      }
+      if (user) token.role = user.role;
       return token;
     },
     async session({ session, token }) {
-      if (token) {
-        session.user.role = token.role;
-      }
+      if (token) session.user.role = token.role;
       return session;
     },
   },
