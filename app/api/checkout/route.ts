@@ -4,12 +4,6 @@ import { prisma } from "@/lib/db";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
-// Razorpay instance
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
-});
-
 // pricing config
 const PLANS = {
   starter: 29,
@@ -29,27 +23,34 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
     }
 
-    // --- 2. Get logged-in user (if any) ---
+    // --- 2. Get logged-in user (optional) ---
     const session = await getServerSession(authOptions);
     const userId = session?.user?.id || null;
 
-    // --- 3. Calculate amount ---
+    // --- 3. Calculate final amount ---
     const base = PLANS[planId as keyof typeof PLANS];
+
     const effectiveMonthly =
       billingCycle === "annual" ? base * (1 - ANNUAL_DISCOUNT) : base;
 
     const totalPeriods = billingCycle === "annual" ? 12 : 1;
 
-    const amount = Math.round(effectiveMonthly * totalPeriods * 100); // cents (INR smallest unit)
+    const amount = Math.round(effectiveMonthly * totalPeriods * 100); // INR paise
 
-    // --- 4. Create Razorpay order ---
+    // --- 4. Create Razorpay instance (IMPORTANT: inside function) ---
+    const razorpay = new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID!,
+      key_secret: process.env.RAZORPAY_KEY_SECRET!,
+    });
+
+    // --- 5. Create Razorpay order ---
     const order = await razorpay.orders.create({
       amount,
       currency: "INR",
       receipt: `iamai-${planId}-${Date.now()}`,
     });
 
-    // --- 5. Save to database as UNPAID ---
+    // --- 6. Save to DB as UNPAID ---
     await prisma.order.create({
       data: {
         userId,
@@ -58,11 +59,11 @@ export async function POST(req: NextRequest) {
         agentSlug: agentSlug || null,
         amount,
         orderId: order.id,
-        status: "UNPAID", // 👈 starts unpaid
+        status: "UNPAID",
       },
     });
 
-    // --- 6. Return to frontend ---
+    // --- 7. Return result ---
     return NextResponse.json({
       success: true,
       orderId: order.id,
