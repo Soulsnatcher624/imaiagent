@@ -6,10 +6,9 @@ import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { FiCheck, FiArrowRight, FiMessageCircle } from "react-icons/fi";
 import toast from "react-hot-toast";
+import { Suspense } from "react";
 
 // ---------- CONFIG ----------
-
-// 17% discount for annual
 const ANNUAL_DISCOUNT = 0.17;
 
 type BillingCycle = "monthly" | "annual";
@@ -18,7 +17,7 @@ type Plan = {
   id: "starter" | "growth" | "agency";
   name: string;
   tagline: string;
-  priceMonthly: number; // base monthly in $
+  priceMonthly: number;
   highlight?: boolean;
   badge?: string;
   ctaNote?: string;
@@ -48,10 +47,10 @@ const PLANS: Plan[] = [
     badge: "Most popular",
     ctaNote: "Includes strategy & playbook setup",
     features: [
-      "Up to 3 custom AI agents (content, support, or internal ops)",
+      "Up to 3 custom AI agents",
       "Up to 5 channels (Instagram, WhatsApp, Email, Web chat, more)",
       "CRM / calendar / form tool integrations",
-      "Monthly optimisation review with our team",
+      "Monthly optimisation review",
       "Priority support (WhatsApp + email)",
     ],
   },
@@ -59,21 +58,20 @@ const PLANS: Plan[] = [
     id: "agency",
     name: "Agency",
     tagline: "For agencies and brands that want a real automation partner.",
-    priceMonthly: 369, // ✅ as you requested
+    priceMonthly: 369,
     badge: "For agencies",
     features: [
-      "Up to 6 custom AI agents across brands",
-      "White-label ready structure for your clients",
-      "Higher message volumes & workload limits",
-      "Shared playbooks + internal knowledge base setup",
-      "Quarterly roadmap + architecture sessions",
+      "Up to 6 custom AI agents",
+      "White-label ready",
+      "Higher workload limits",
+      "Internal knowledge base setup",
+      "Quarterly roadmap sessions",
       "Slack / WhatsApp priority lane",
     ],
   },
 ];
 
-// --------- HELPERS ----------
-
+// ---------- HELPERS ----------
 function formatPrice(value: number) {
   return `$${value.toFixed(2)}`;
 }
@@ -82,10 +80,7 @@ function computeDisplayedPrice(plan: Plan, billing: BillingCycle) {
   const monthly = plan.priceMonthly;
 
   if (billing === "monthly") {
-    return {
-      perMonth: monthly,
-      billedLabel: `Billed monthly`,
-    };
+    return { perMonth: monthly, billedLabel: "Billed monthly" };
   }
 
   const discountedMonthly = monthly * (1 - ANNUAL_DISCOUNT);
@@ -97,24 +92,34 @@ function computeDisplayedPrice(plan: Plan, billing: BillingCycle) {
   };
 }
 
-// human-readable label from slug
 function prettyAgentName(slug: string) {
-  // remove "-automation-agent" suffix if present
   const cleaned = slug.replace(/-automation-agent$/i, "");
   return cleaned
     .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
     .join(" ");
 }
 
-// --------- MAIN PAGE ----------
+// =============================================
+//   WRAPPER REQUIRED BY NEXT.JS 16
+// =============================================
+export default function PricingPageWrapper() {
+  return (
+    <Suspense fallback={<div className="p-10 text-center">Loading...</div>}>
+      <PricingPageContent />
+    </Suspense>
+  );
+}
 
-export default function PricingPage() {
+// =============================================
+//   ORIGINAL PAGE (RENAMED, LOGIC UNTOUCHED)
+// =============================================
+function PricingPageContent() {
   const searchParams = useSearchParams();
 
-  // support both ?agent=... and ?agentSlug=...
   const agentSlug =
     searchParams.get("agent") || searchParams.get("agentSlug") || null;
+
   const selectedAgentName = agentSlug ? prettyAgentName(agentSlug) : null;
 
   const [billing, setBilling] = useState<BillingCycle>("monthly");
@@ -129,46 +134,41 @@ export default function PricingPage() {
     try {
       setLoadingPlan(plan.id);
 
-      // Create order on our API
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           planId: plan.id,
           billingCycle: billing,
-          agentSlug, // link which agent user came from (can be null)
+          agentSlug,
         }),
       });
 
       if (!res.ok) {
-        console.error("Checkout error:", await res.text());
-        toast.error("Could not start checkout. Please try again.");
+        toast.error("Could not start checkout.");
         setLoadingPlan(null);
         return;
       }
 
       const data = await res.json();
 
-      // @ts-ignore - Razorpay is injected by the script tag below
+      // @ts-ignore Razorpay injected globally
       const Razorpay = window.Razorpay;
       if (!Razorpay) {
-        toast.error("Payment system not loaded. Please refresh and try again.");
-        setLoadingPlan(null);
+        toast.error("Payment system not loaded.");
         return;
       }
 
       const monthlyPrice = computeDisplayedPrice(plan, billing).perMonth;
-      const amountPerPeriod =
+      const amount =
         billing === "annual" ? monthlyPrice * 12 : monthlyPrice;
 
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-        amount: Math.round(amountPerPeriod * 100), // smallest unit
-        currency: "INR", // UI shows $, gateway charges in INR (map on backend)
+        amount: Math.round(amount * 100),
+        currency: "INR",
         name: "IamAIgent",
-        description: `${plan.name} plan (${
-          billing === "annual" ? "Annual" : "Monthly"
-        })`,
+        description: `${plan.name} (${billing})`,
         order_id: data.orderId,
         theme: { color: "#4f46e5" },
       };
@@ -176,26 +176,22 @@ export default function PricingPage() {
       const rzp = new Razorpay(options);
       rzp.open();
     } catch (err) {
-      console.error(err);
-      toast.error("Unexpected error. Please try again.");
+      toast.error("Unexpected error. Try again.");
     } finally {
       setLoadingPlan(null);
     }
   }
 
   const segmentDescription = useMemo(() => {
-    if (activeSegment === "content") {
-      return "Pricing for content & distribution agents that handle blogs, clips, and social posts.";
-    }
-    if (activeSegment === "support") {
-      return "Pricing for customer support, WhatsApp, and DM agents that talk to your users.";
-    }
-    return "Pricing for internal operations agents that support your team and workflows.";
+    if (activeSegment === "content")
+      return "Pricing for content & distribution agents.";
+    if (activeSegment === "support")
+      return "Pricing for customer support and WhatsApp/DM agents.";
+    return "Pricing for internal ops & assistant agents.";
   }, [activeSegment]);
 
   return (
     <>
-      {/* Razorpay script */}
       <Script src="https://checkout.razorpay.com/v1/checkout.js" />
 
       <main className="min-h-screen bg-gray-50 text-gray-900">

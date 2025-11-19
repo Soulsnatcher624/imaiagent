@@ -76,3 +76,4 @@ model OtpToken {
   expiresAt DateTime
   createdAt DateTime @default(now())
 }
+
