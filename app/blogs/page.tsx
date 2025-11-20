@@ -113,7 +113,7 @@ export default async function BlogsPage({
       </section>
 
       {/* Main */}
-      <section className="max-w-6xl mx-auto px-6 py-10 md:py-14">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
           
           {/* POSTS */}
@@ -140,10 +140,10 @@ export default async function BlogsPage({
               {posts.map((post) => (
                 <article
                   key={post.id}
-                  className="flex flex-col rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden"
+                  className="flex flex-col rounded-xl sm:rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden"
                 >
                   {post.featuredImage && (
-                    <div className="relative h-44 md:h-48 w-full">
+                    <div className="relative h-40 sm:h-44 md:h-48 w-full">
                       <Image
                         src={post.featuredImage}
                         alt={post.title}
@@ -153,7 +153,7 @@ export default async function BlogsPage({
                     </div>
                   )}
 
-                  <div className="flex flex-1 flex-col px-5 py-4">
+                  <div className="flex flex-1 flex-col px-4 sm:px-5 py-4">
                     {post.categories.length > 0 && (
                       <div className="flex flex-wrap gap-2 mb-2">
                         {post.categories.slice(0, 3).map((cat) => (

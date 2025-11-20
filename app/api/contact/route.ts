@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     }
 
     await resend.emails.send({
-      from: "IamAIgent Contact <support@iamaiagent.com>", // MUST be domain email
+      from: "IamAIgent Contact <hello@timesofviral.com>", // MUST be domain email
       to: "kumarcbd11@gmail.com", // will auto-forward to your Gmail
       subject: `New Contact Form Message from ${name}`,
       html: `

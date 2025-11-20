@@ -126,7 +126,7 @@ export default function Footer() {
 
         {/* ================= FOOTER GRID ================= */}
         <div className="grid gap-12 md:grid-cols-4 pb-10">
-          
+
           {/* Brand */}
           <div className="space-y-4">
             <h2 className="text-2xl font-bold text-indigo-600">IamAIgent</h2>
@@ -136,87 +136,116 @@ export default function Footer() {
 
             {/* Social icons */}
             <div className="flex gap-3 pt-2">
-              {[FaTwitter, FaInstagram, FaFacebookF, FaLinkedinIn].map((Icon, i) => (
-                <motion.a
-                  key={i}
-                  href="#"
-                  whileHover={{ scale: 1.12, y: -2 }}
-                  className="p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-indigo-600 hover:text-white shadow-sm transition-all"
-                >
-                  <Icon size={15} />
-                </motion.a>
-              ))}
+              <motion.a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.12, y: -2 }}
+                className="p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-indigo-600 hover:text-white shadow-sm transition-all"
+              >
+                <FaTwitter size={15} />
+              </motion.a>
+
+              <motion.a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.12, y: -2 }}
+                className="p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-indigo-600 hover:text-white shadow-sm transition-all"
+              >
+                <FaInstagram size={15} />
+              </motion.a>
+
+              <motion.a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.12, y: -2 }}
+                className="p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-indigo-600 hover:text-white shadow-sm transition-all"
+              >
+                <FaFacebookF size={15} />
+              </motion.a>
+
+              <motion.a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.12, y: -2 }}
+                className="p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-indigo-600 hover:text-white shadow-sm transition-all"
+              >
+                <FaLinkedinIn size={15} />
+              </motion.a>
             </div>
           </div>
 
-          {/* Product */}
-          <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">Product</h3>
-            <ul className="space-y-2 text-sm text-gray-600">
-              <li><Link href="/">Home</Link></li>
-              <li><Link href="/pricing">Pricing</Link></li>
-              <li><Link href="/#agents">Agents</Link></li>
-              <li><Link href="/what-we-offer">What We Offer</Link></li>
-            </ul>
+            {/* Product */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-4">Product</h3>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li><Link href="/">Home</Link></li>
+                <li><Link href="/pricing">Pricing</Link></li>
+                <li><Link href="/our-services">Agents</Link></li>
+                <li><Link href="/what-we-offer">What We Offer</Link></li>
+              </ul>
+            </div>
+
+            {/* Resources */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-4">Resources</h3>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li><Link href="/blogs">Blog</Link></li>
+                <li><Link href="/docs">Docs</Link></li>
+                <li><Link href="/changelog">Changelog</Link></li>
+                <li><Link href="/disclaimer">Disclaimer</Link></li>
+              </ul>
+            </div>
+
+            {/* Support */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-4">Connect & Support</h3>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li><Link href="/privacy">Privacy Policy</Link></li>
+                <li><Link href="/terms">Terms & Conditions</Link></li>
+                <li><Link href="/cookies">Cookies</Link></li>
+                <li><a href="mailto:support@iamaigent.com">Email Support</a></li>
+              </ul>
+            </div>
           </div>
 
-          {/* Resources */}
-          <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">Resources</h3>
-            <ul className="space-y-2 text-sm text-gray-600">
-              <li><Link href="/blogs">Blog</Link></li>
-              <li><Link href="/docs">Docs</Link></li>
-              <li><Link href="/changelog">Changelog</Link></li>
-              <li><Link href="/disclaimer">Disclaimer</Link></li>
-            </ul>
-          </div>
+          {/* ================= BOTTOM ROW (UPDATED EXACTLY AS REQUESTED) ================= */}
+          <div className="flex flex-col md:flex-row justify-between items-center border-t border-gray-200 py-6 text-xs text-gray-500">
 
-          {/* Support */}
-          <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">Connect & Support</h3>
-            <ul className="space-y-2 text-sm text-gray-600">
-              <li><Link href="/privacy">Privacy Policy</Link></li>
-              <li><Link href="/terms">Terms & Conditions</Link></li>
-              <li><Link href="/cookies">Cookies</Link></li>
-              <li><a href="mailto:support@iamaigent.com">Email Support</a></li>
-            </ul>
+            {/* Left: Secure by design */}
+            <div className="flex items-center gap-2 opacity-90">
+              <FiShield className="h-3.5 w-3.5 text-indigo-500" />
+              <span>Secure by design</span>
+            </div>
+
+            {/* Center: Copyright */}
+            <div className="mt-3 md:mt-0">
+              © {year} IamAIgent
+            </div>
+
+            {/* Right: All rights reserved */}
+            <div className="mt-3 md:mt-0 text-gray-500 hover:text-indigo-600 cursor-pointer">
+              All rights reserved.
+            </div>
+
+
+
           </div>
         </div>
 
-        {/* ================= BOTTOM ROW (UPDATED EXACTLY AS REQUESTED) ================= */}
-        <div className="flex flex-col md:flex-row justify-between items-center border-t border-gray-200 py-6 text-xs text-gray-500">
-          
-          {/* Left: Secure by design */}
-          <div className="flex items-center gap-2 opacity-90">
-            <FiShield className="h-3.5 w-3.5 text-indigo-500" />
-            <span>Secure by design</span>
-          </div>
-
-          {/* Center: Copyright */}
-          <div className="mt-3 md:mt-0">
-            © {year} IamAIgent 
-          </div>
-
-          {/* Right: All rights reserved */}
-          <div className="mt-3 md:mt-0 text-gray-500 hover:text-indigo-600 cursor-pointer">
-            All rights reserved.
-          </div>
-
-          
-
-        </div>
-      </div>
-
-      {/* Scroll to top FAB */}
-      <motion.button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="fixed z-40 bottom-[96px] right-6 bg-indigo-600 text-white p-3 rounded-full shadow-lg hover:bg-indigo-700 active:scale-95 transition-transform"
-        whileHover={{ scale: 1.12 }}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor">
-          <path d="M10 3a1 1 0 01.832.445l5 7a1 1 0 01-1.664 1.11L11 7.535V17a1 1 0 11-2 0V7.535L5.832 11.555A1 1 0 014.168 10.445l5-7A1 1 0 0110 3z" />
-        </svg>
-      </motion.button>
+        {/* Scroll to top FAB */}
+        <motion.button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="fixed z-40 bottom-[96px] right-6 bg-indigo-600 text-white p-3 rounded-full shadow-lg hover:bg-indigo-700 active:scale-95 transition-transform"
+          whileHover={{ scale: 1.12 }}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor">
+            <path d="M10 3a1 1 0 01.832.445l5 7a1 1 0 01-1.664 1.11L11 7.535V17a1 1 0 11-2 0V7.535L5.832 11.555A1 1 0 014.168 10.445l5-7A1 1 0 0110 3z" />
+          </svg>
+        </motion.button>
     </footer>
   );
 }
