@@ -1,4 +1,4 @@
-"use client";
+ /* "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -25,10 +25,10 @@ export default function PageLoader() {
             bg-white dark:bg-gray-900
           "
         >
-          {/* === Google-style animated logo sequence === */}
-          <div className="flex flex-col items-center">
+          {/* === Google-style animated logo sequence === */
+        //  <div className="flex flex-col items-center">
             {/* Step Animation: dot → line → full logo */}
-            <motion.div
+           {/* <motion.div
               initial="dot"
               animate="full"
               variants={{
@@ -59,10 +59,10 @@ export default function PageLoader() {
                 priority
                 className="select-none"
               />
-            </motion.div>
+            </motion.div> 
 
             {/* Bottom bar pulse (Google Ads style) */}
-            <motion.div
+           {/* <motion.div
               className="mt-3 h-2 w-14 bg-indigo-400/40 rounded-full"
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 0.5, scale: 1 }}
@@ -70,7 +70,7 @@ export default function PageLoader() {
                 delay: 0.5,
                 duration: 0.8,
                 repeat: Infinity,
-                repeatType: "reverse",
+                repeatType: "reverse",   
               }}
             />
           </div>
@@ -78,4 +78,5 @@ export default function PageLoader() {
       )}
     </AnimatePresence>
   );
-}
+} 
+ */ }
