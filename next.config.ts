@@ -2,11 +2,26 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    domains: [
-      "timesofviral.com",        // <-- add this
-      "www.timesofviral.com",    // <-- also safe
-      "secure.gravatar.com",     // WP avatar support
-      "0.gravatar.com"
+    remotePatterns: [
+      // WordPress Media (timesofviral)
+      {
+        protocol: "https",
+        hostname: "timesofviral.com",
+      },
+      {
+        protocol: "https",
+        hostname: "www.timesofviral.com",
+      },
+
+      // WordPress / Gravatar Avatars
+      {
+        protocol: "https",
+        hostname: "secure.gravatar.com",
+      },
+      {
+        protocol: "https",
+        hostname: "0.gravatar.com",
+      },
     ],
   },
 };

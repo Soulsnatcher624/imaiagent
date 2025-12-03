@@ -84,7 +84,6 @@ export default function Navbar() {
   return (
     <>
       <nav className="flex items-center px-6 md:px-10 py-4 shadow-sm bg-white dark:bg-gray-900 sticky top-0 z-50 transition-all">
-
         {/* Left: Logo */}
         <div className="flex items-center gap-4">
           <Link href="/" className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
@@ -94,7 +93,6 @@ export default function Navbar() {
 
         {/* Center: Desktop (hidden on mobile) */}
         <div className="hidden md:flex items-center gap-4 text-gray-700 dark:text-gray-200 ml-auto">
-
           <Link href="/our-services" className="hover:text-indigo-600 transition">
             Our services
           </Link>
@@ -116,15 +114,17 @@ export default function Navbar() {
         </div>
 
         {/* Right: SignUp/Login + user avatar or sign-in link */}
-        <div className="flex items-center gap-4">
-          {/* SignUp / Login CTA */}
+         <div className="flex items-center gap-4 ml-auto md:ml-4">
+
+          {/* SignUp / Login CTA (desktop only) */}
           <Link
             href="/signin"
-            className="px-5 py-2.5 rounded-full 
+            className="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full 
     bg-indigo-600 text-white 
     font-semibold shadow-md shadow-indigo-500/30
     hover:bg-indigo-700 active:scale-95
-    transition">
+    transition"
+          >
             SignUp/Login
           </Link>
 
@@ -147,20 +147,31 @@ export default function Navbar() {
                   alt={session.user.name ?? "User avatar"}
                   className="w-8 h-8 rounded-full border"
                 />
-                <span className="hidden sm:inline-block">{session.user.name?.split(" ")[0]}</span>
+                <span className="hidden sm:inline-block">
+                  {session.user.name?.split(" ")[0]}
+                </span>
               </button>
 
               {/* Dropdown (controlled) */}
               <div
-                className={`absolute right-0 mt-2 w-44 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg shadow-md transform origin-top-right transition-opacity duration-150 ${userMenuOpen ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"
-                  }`}
+                className={`absolute right-0 mt-2 w-44 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg shadow-md transform origin-top-right transition-opacity duration-150 ${
+                  userMenuOpen
+                    ? "opacity-100 scale-100 pointer-events-auto"
+                    : "opacity-0 scale-95 pointer-events-none"
+                }`}
                 role="menu"
                 aria-label="User menu"
               >
-                <Link href="/dashboard" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">
+                <Link
+                  href="/dashboard"
+                  className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
                   Dashboard
                 </Link>
-                <Link href="/dashboard/settings" className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700">
+                <Link
+                  href="/dashboard/settings"
+                  className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+                >
                   Settings
                 </Link>
                 <button
@@ -171,12 +182,7 @@ export default function Navbar() {
                 </button>
               </div>
             </div>
-          ) : (
-            // If not logged in show sign in link (visible on small screens)
-            <Link href="/signin" className="sm:hidden inline-flex items-center px-2 py-1 text-indigo-600">
-              Sign In
-            </Link>
-          )}
+          ) : null}
 
           {/* Mobile toggle */}
           <button
@@ -200,8 +206,9 @@ export default function Navbar() {
       {/* Mobile slide panel */}
       <aside
         ref={mobileRef}
-        className={`fixed top-0 right-0 z-50 h-full w-[78%] max-w-xs bg-white dark:bg-gray-900 shadow-2xl transform transition-transform duration-300 md:hidden ${mobileOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+        className={`fixed top-0 right-0 z-50 h-full w-[78%] max-w-xs bg-white dark:bg-gray-900 shadow-2xl transform transition-transform duration-300 md:hidden ${
+          mobileOpen ? "translate-x-0" : "translate-x-full"
+        }`}
         aria-hidden={!mobileOpen}
       >
         <div className="flex items-center justify-between px-4 py-4 border-b dark:border-gray-800">
@@ -232,12 +239,20 @@ export default function Navbar() {
 
           <div className="pt-6 border-t dark:border-gray-800">
             {!session?.user ? (
-              <Link href="/signin" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded bg-indigo-600 text-white text-center">
+              <Link
+                href="/signin"
+                onClick={() => setMobileOpen(false)}
+                className="block px-3 py-2 rounded bg-indigo-600 text-white text-center"
+              >
                 SignUp / Login
               </Link>
             ) : (
               <>
-                <Link href="/dashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded hover:bg-gray-50 dark:hover:bg-gray-800">
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileOpen(false)}
+                  className="block px-3 py-2 rounded hover:bg-gray-50 dark:hover:bg-gray-800"
+                >
                   Dashboard
                 </Link>
                 <button
