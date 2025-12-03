@@ -10,7 +10,7 @@ import InteractiveCircuitField from "@/components/visual/InteractiveCircuitField
 import CompanyReviews from "@/components/sections/CompanyReviews";
 import AgentsFeatureGrid from "@/components/sections/AgentsFeatureGrid";
 import WhatWeOffer from "@/components/sections/WhatWeOffer";
-
+import CustomerReviews from "@/components/sections/CustomerReviews"; // ✅ now static
 
 // Lazy sections (heavy ones)
 const FastSection = dynamic(
@@ -19,10 +19,6 @@ const FastSection = dynamic(
 );
 const WhyChoose = dynamic(
   () => import("@/components/sections/WhyChoose"),
-  { ssr: false }
-);
-const CustomerReviews = dynamic(
-  () => import("@/components/sections/CustomerReviews"),
   { ssr: false }
 );
 const ProcessSteps = dynamic(
@@ -47,15 +43,13 @@ export default function HomePage() {
     <ClientOnly>
       <main className="flex flex-col items-stretch justify-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-500">
         {/* ===== HERO SECTION ===== */}
-        {/* ================= HERO SECTION ================= */}
         <section
-          className="relative w-full overflow-hidden bg-gradient-to-b from-white via-indigo-50/30 to-white dark:from-gray-950 dark:via-gray-900 dark:to-gray-900 border-b border-gray-200/70 dark:border-gray-800"
+          className="relative w-full overflow-hidden bg-gradient-to-b from-white via-indigo-50/30 to-white dark:from-gray-950 dark:via-gray-900 dark:to-gray-900 border-b border-gray-200/70 dark:border-gray-800 [font-family:var(--font-dm-sans)]"
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
           {/* Background Circuit Mesh */}
           <div className="absolute inset-0 -z-10 bg-gradient-to-br from-indigo-50/40 to-white dark:from-gray-900 dark:to-gray-950" />
-
 
           <div className="max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-24 md:pb-20">
             {/* Pill */}
@@ -70,10 +64,8 @@ export default function HomePage() {
             </motion.div>
 
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center">
-
               {/* ================= LEFT CONTENT ================= */}
               <div className="text-center lg:text-left">
-
                 {/* Main Heading */}
                 <motion.h1
                   initial={{ opacity: 0, y: 18 }}
@@ -82,7 +74,9 @@ export default function HomePage() {
                   className="text-[2.35rem] leading-tight md:text-5xl lg:text-[3.2rem] lg:leading-[1.1] font-bold mb-5 text-gray-900 dark:text-white"
                 >
                   Ship{" "}
-                  <span className="text-indigo-600 dark:text-indigo-400">production-ready AI agents</span>{" "}
+                  <span className="text-indigo-600 dark:text-indigo-400">
+                    production-ready AI agents
+                  </span>{" "}
                   without hiring a full team.
                 </motion.h1>
 
@@ -93,8 +87,9 @@ export default function HomePage() {
                   transition={{ delay: 0.09, duration: 0.6 }}
                   className="text-sm md:text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto lg:mx-0 mb-7"
                 >
-                  We design, build and maintain agents that write your content, reply to DMs and support
-                  your internal workflows — all wired to your stack, with human-safe guardrails.
+                  We design, build and maintain agents that write your content,
+                  reply to DMs and support your internal workflows — all wired to
+                  your stack, with human-safe guardrails.
                 </motion.p>
 
                 {/* CTA Buttons */}
@@ -126,7 +121,6 @@ export default function HomePage() {
                   transition={{ delay: 0.22, duration: 0.45 }}
                   className="flex flex-col sm:flex-row gap-4 sm:gap-7 items-center justify-center lg:justify-start text-xs md:text-[13px] text-gray-500 dark:text-gray-400"
                 >
-                  {/* avatars */}
                   <div className="flex items-center gap-2">
                     <div className="flex -space-x-2">
                       <span className="h-7 w-7 rounded-full bg-indigo-100 dark:bg-indigo-900/60 border border-white dark:border-gray-800" />
@@ -175,7 +169,6 @@ export default function HomePage() {
                   </div>
 
                   <div className="space-y-3 text-xs md:text-[13px]">
-                    {/* blog automation */}
                     <div className="flex items-center justify-between rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 px-3 py-2.5">
                       <div>
                         <p className="font-semibold text-indigo-900 dark:text-indigo-100">
@@ -190,7 +183,6 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    {/* dm support */}
                     <div className="flex items-center justify-between rounded-xl bg-gray-50 dark:bg-gray-800/80 px-3 py-2.5">
                       <div>
                         <p className="font-semibold text-gray-900 dark:text-white">
@@ -205,7 +197,6 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    {/* internal ops */}
                     <div className="flex items-center justify-between rounded-xl bg-gray-50 dark:bg-gray-800/80 px-3 py-2.5">
                       <div>
                         <p className="font-semibold text-gray-900 dark:text-white">
@@ -235,7 +226,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
 
         {/* ===== HOMEPAGE SECTIONS IN ORDER (unchanged) ===== */}
         <FastSection />

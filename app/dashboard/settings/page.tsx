@@ -1,3 +1,4 @@
+// app/dashboard/settings/page.tsx
 "use client";
 
 import { useState } from "react";
@@ -22,22 +23,19 @@ export default function SettingsPage() {
     if (data.error) toast.error(data.error);
     else {
       toast.success("Profile updated");
-      update(); // refresh session
+      update();
     }
   }
 
   return (
-    <main className="p-6 max-w-2xl mx-auto">
+    <main className="p-2 md:p-4 max-w-2xl">
       <h1 className="text-2xl font-bold mb-6">Settings</h1>
 
       {/* Profile Picture Section */}
       <div className="mb-6">
         <p className="font-medium mb-3">Profile Picture</p>
 
-        <ProfileImageUploader
-          image={image}
-          onChange={(url) => setImage(url)}
-        />
+        <ProfileImageUploader image={image} onChange={(url) => setImage(url)} />
       </div>
 
       {/* Save Button */}
